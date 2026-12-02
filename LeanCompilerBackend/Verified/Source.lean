@@ -325,3 +325,38 @@ theorem step_deterministic (f : Function) (s t u : State)
   rfl
 
 end LeanCompilerBackend.Verified.Source
+
+-- Equation-lemma owners. Lean realizes a definition's equation lemmas (`f.eq_<n>`, `f.eq_def`,
+-- `else_eq`, `congr_simp`, ...) lazily, in the first module that needs them, with match support
+-- private to that module, so two independent importers would export one theorem name with
+-- different proof bodies (Concrete ISS-0085). This module realizes once every such lemma of its
+-- definitions that an importer uses (proof modules here, and dependents such as Concrete), so
+-- every importer shares this realization. `eq_1` realizes every `eq_<n>`.
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.Block.instructions.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.Block.phis.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.Block.terminator.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.Function.blocks.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.Function.parameters.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.Function.resultWidth.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.Function.valueWidths.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.Step.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.Value.constant.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.Value.toInt.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.Value.toNat.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.Value.width.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.binaryBits.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.divisionBits.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.evaluate.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.evaluateBinary._sparseCasesOn_1.else_eq
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.evaluateBinary._sparseCasesOn_2.else_eq
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.evaluateBinary.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.evaluateComparison.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.evaluateDivision.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.initial.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.instDecidableEqFunction.decEq.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.instDecidableEqFunction.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.read._sparseCasesOn_1.else_eq
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.read.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.step.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.transfer.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Source.write.eq_1

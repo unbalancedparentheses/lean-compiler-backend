@@ -232,3 +232,23 @@ theorem dedup_eq_eraseDups (entries : List κ) : dedup entries = entries.eraseDu
   rw [dedup_eq_indexed_spec]
 
 end LeanCompilerBackend.NameIndex
+
+-- Equation-lemma owners. Lean realizes a definition's equation lemmas (`f.eq_<n>`, `f.eq_def`,
+-- `else_eq`, `congr_simp`, ...) lazily, in the first module that needs them, with match support
+-- private to that module, so two independent importers would export one theorem name with
+-- different proof bodies (Concrete ISS-0085). This module realizes once every such lemma of its
+-- definitions that an importer uses (proof modules here, and dependents such as Concrete), so
+-- every importer shares this realization. `eq_1` realizes every `eq_<n>`.
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.NameIndex.dedup.congr_simp
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.NameIndex.dedup.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.NameIndex.dedupIndexed.congr_simp
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.NameIndex.dedupIndexed.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.NameIndex.first.congr_simp
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.NameIndex.members.congr_simp
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.NameIndex.members.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.NameIndex.membersIndexed.congr_simp
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.NameIndex.membersIndexed.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.NameIndex.position.congr_simp
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.NameIndex.position.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.NameIndex.positionIndexed.congr_simp
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.NameIndex.positionIndexed.eq_1

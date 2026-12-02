@@ -270,3 +270,34 @@ def prepareModule (functions : Program) (namespaceName : String)
   pure jobs
 
 end LeanCompilerBackend.Verified
+
+-- Equation-lemma owners. Lean realizes a definition's equation lemmas (`f.eq_<n>`, `f.eq_def`,
+-- `else_eq`, `congr_simp`, ...) lazily, in the first module that needs them, with match support
+-- private to that module, so two independent importers would export one theorem name with
+-- different proof bodies (Concrete ISS-0085). This module realizes once every such lemma of its
+-- definitions that an importer uses (proof modules here, and dependents such as Concrete), so
+-- every importer shares this realization. `eq_1` realizes every `eq_<n>`.
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.CodeInput.abi.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.CodeInput.body.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.CodeInput.compilerBuild.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.CodeInput.compilerRevision.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.CodeInput.consumedFacts.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.CodeInput.imports.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.CodeInput.layout.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.CodeInput.pipeline.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.CodeInput.sourceSemantics.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.CodeInput.symbol.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.CodeInput.target.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.CodeInput.targetSemantics.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.CodeInput.version.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.DebugInput.origins.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.DebugInput.sources.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.FunctionJob.code.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.FunctionJob.debug.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.compileFunction.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.compileFunctionWithWork.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.validSymbol.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.validateDebug.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.validateJob.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.validateJobWithWork.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.verifyArtifact.eq_1

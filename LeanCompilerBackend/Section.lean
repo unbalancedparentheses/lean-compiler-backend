@@ -83,3 +83,13 @@ def checkDataTarget (darwin threadLocal : Bool) (customSection : Option SectionS
   checkTarget darwin customSection
 
 end LeanCompilerBackend.Section
+
+-- Equation-lemma owners. Lean realizes a definition's equation lemmas (`f.eq_<n>`, `f.eq_def`,
+-- `else_eq`, `congr_simp`, ...) lazily, in the first module that needs them, with match support
+-- private to that module, so two independent importers would export one theorem name with
+-- different proof bodies (Concrete ISS-0085). This module realizes once every such lemma of its
+-- definitions that an importer uses (proof modules here, and dependents such as Concrete), so
+-- every importer shares this realization. `eq_1` realizes every `eq_<n>`.
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Section.checkAny.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Section.checkAny.eq_def
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Section.checkELF._sparseCasesOn_1.else_eq

@@ -329,3 +329,44 @@ def evaluateAssembly (f : TypedA64.Function) (args : Array Source.Value) (fuel :
     run (stepAssembly f) fuel (assemblyEntry state)
 
 end LeanCompilerBackend.Verified.Machine
+
+-- Equation-lemma owners. Lean realizes a definition's equation lemmas (`f.eq_<n>`, `f.eq_def`,
+-- `else_eq`, `congr_simp`, ...) lazily, in the first module that needs them, with match support
+-- private to that module, so two independent importers would export one theorem name with
+-- different proof bodies (Concrete ISS-0085). This module realizes once every such lemma of its
+-- definitions that an importer uses (proof modules here, and dependents such as Concrete), so
+-- every importer shares this realization. `eq_1` realizes every `eq_<n>`.
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.EntryState.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.Step.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.address.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.alu.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.arithmeticShift.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.assemblyEntry.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.divide.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.enter.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.executeMIR.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.executeMIRList.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.executeMIRList.eq_def
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.initial.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.initialRegisters.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.initialState.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.leave.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.load.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.mulHigh.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.multiplySubtract.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.normalize.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.quotient.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.readBytes.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.readBytes.eq_def
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.readReg._sparseCasesOn_1.else_eq
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.readReg.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.run.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.run.eq_def
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.shiftCount.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.signedValue.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.stepAssembly.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.stepMIR.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.store.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.writeBytes.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.writeBytes.eq_def
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Verified.Machine.writeReg.eq_1
