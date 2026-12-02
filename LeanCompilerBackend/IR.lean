@@ -378,3 +378,35 @@ structure Module where
   deriving Repr, Inhabited
 
 end LeanCompilerBackend
+
+-- Equation-lemma owners. Lean realizes a definition's equation lemmas (`f.eq_<n>`, `f.eq_def`,
+-- `else_eq`, `congr_simp`, ...) lazily, in the first module that needs them, with match support
+-- private to that module, so two independent importers would export one theorem name with
+-- different proof bodies (Concrete ISS-0085). This module realizes once every such lemma of its
+-- definitions that an importer uses (proof modules here, and dependents such as Concrete), so
+-- every importer shares this realization. `eq_1` realizes every `eq_<n>`.
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Block.debugLocations.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Block.instructions.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Block.label.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Block.phis.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Block.terminator.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Function.blocks.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Function.customSection.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Function.debugFile.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Function.locals.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Function.name.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Function.parameters.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Function.resultAggregate.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Function.resultFloating.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Function.resultSubword.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Function.resultWidth.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Function.variadic.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Terminator.successors._sparseCasesOn_1.else_eq
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Terminator.successors.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Terminator.successors.eq_def
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Width.bits.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Width.bytes.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.Width.ctorIdx.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.instBEqWidth.beq.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.validGlobalName.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.validIdentifier.eq_1

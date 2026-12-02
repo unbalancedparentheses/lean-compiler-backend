@@ -657,3 +657,25 @@ theorem validateModuleWithWork_result (module : Module) :
     (validateModuleWithWork module).map (fun _ => ()) = validateModule module := rfl
 
 end LeanCompilerBackend
+
+-- Equation-lemma owners. Lean realizes a definition's equation lemmas (`f.eq_<n>`, `f.eq_def`,
+-- `else_eq`, `congr_simp`, ...) lazily, in the first module that needs them, with match support
+-- private to that module, so two independent importers would export one theorem name with
+-- different proof bodies (Concrete ISS-0085). This module realizes once every such lemma of its
+-- definitions that an importer uses (proof modules here, and dependents such as Concrete), so
+-- every importer shares this realization. `eq_1` realizes every `eq_<n>`.
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.PredecessorLookup.get.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.addPredecessors._sparseCasesOn_1.else_eq
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.checkAggregate.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.checkOperand._sparseCasesOn_3.else_eq
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.checkOperand.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.checkSection.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.checkSubword.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.collectIndexed.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.collectReference.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.predecessorLookup.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.predecessorLookupIndexed.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.validName.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.validateFunctionGraphWithWorkUsing._sparseCasesOn_24.else_eq
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.validateFunctionGraphWithWorkUsing.eq_1
+#guard_msgs (drop info) in #print axioms LeanCompilerBackend.validateFunctionWithWork.eq_1
